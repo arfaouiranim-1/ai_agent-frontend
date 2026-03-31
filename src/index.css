@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AI Agent Builder Design System - Blue Trust Theme */
+
+@layer base {
+  :root {
+    --scrollbar-track: hsl(217, 33%, 17%);
+    --scrollbar-thumb: hsl(217, 33%, 35%);
+    --scrollbar-thumb-hover: hsl(217, 33%, 45%);
+
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 214 32% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 214 32% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    /* Custom theme tokens */
+    --sidebar-width: 64px;
+    --sidebar-width-expanded: 200px;
+    --navbar-height: 56px;
+    --panel-width: 280px;
+    --settings-panel-width: 320px;
+
+    /* Node colors */
+    --node-start: 142 71% 45%;
+    --node-message: 199 89% 48%;
+    --node-input: 280 65% 60%;
+    --node-condition: 35 92% 50%;
+    --node-end: 0 84% 60%;
+
+    /* Canvas */
+    --canvas-bg: 210 20% 98%;
+    --canvas-grid: 214 32% 91%;
+  }
+
+  .dark {
+    --scrollbar-track: 217 33% 17%;
+    --scrollbar-thumb: 217 33% 35%;
+    --scrollbar-thumb-hover: 217 33% 45%;
+
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --node-surface: 222 35% 12%;
+    --node-elevated: 222 30% 16%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
+
+    /* Canvas dark */
+    --canvas-bg: 222 47% 8%;
+    --canvas-grid: 217 33% 30%;
+    /* Node colors dark */
+    --node-start: 142 71% 45%;
+    --node-message: 199 89% 48%;
+    --node-input: 280 65% 60%;
+    --node-condition: 35 92% 50%;
+    --node-end: 0 84% 60%;
+  }
+}
+@layer base {
+  /* Scrollbar for WebKit browsers (Chrome, Edge, Safari) */
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: hsl(var(--scrollbar-track));
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--scrollbar-thumb));
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--scrollbar-thumb-hover));
+  }
+
+  /* Scrollbar for Firefox */
+  * {
+    scrollbar-width: thin; /* thin scrollbar */
+    scrollbar-color: hsl(var(--scrollbar-thumb)) hsl(var(--scrollbar-track));
+  }
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* React Flow custom styles */
+@layer components {
+  .react-flow__node {
+    @apply rounded-lg shadow-md border-2 transition-all duration-200;
+  }
+
+  .react-flow__handle {
+    @apply w-3 h-3 border-2 border-background;
+  }
+
+  .react-flow__edge-path {
+    @apply stroke-2;
+  }
+
+  .react-flow__background {
+    @apply bg-[hsl(var(--canvas-bg))];
+  }
+
+  /* Slide-in panel animation */
+  .slide-in-right {
+    animation: slideInRight 0.3s ease-out forwards;
+  }
+
+  .slide-out-right {
+    animation: slideOutRight 0.3s ease-out forwards;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  /* Draggable node styles */
+  .draggable-node {
+    @apply cursor-grab active:cursor-grabbing;
+  }
+
+  .draggable-node:hover {
+    @apply scale-105 shadow-lg;
+  }
+}
+
+.react-flow__minimap {
+  @apply !bg-card !border !border-border rounded-lg;
+}
+
+.react-flow__controls {
+  @apply !border !border-border rounded-lg overflow-hidden;
+}
+
+.react-flow__controls-button {
+  @apply !bg-card !border-border hover:!bg-secondary;
+}
+
+.react-flow__controls-button svg {
+  @apply fill-foreground;
+}
